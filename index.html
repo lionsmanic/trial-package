@@ -8279,7 +8279,7 @@ const TRIALS = [
   fullName:"CHIPOR (Phase III, NCT01376752)",
   pharma:"French National Cancer Institute (INCa) / Ligue contre le cancer",
   drug:"二次減積手術 ± HIPEC (Cisplatin)",
-  tagline:"首次晚期復發、可完全切除: 二次減積加 HIPEC OS 54.3 vs 45.8m (HR 0.73, P=0.024)。術後 G≥3 AE 增加 (49% vs 27%)。",
+  tagline:"首次晚期復發、可完全切除: 二次減積加 HIPEC OS 顯著延長 54.3 vs 45.8m (HR 0.73, P=0.024)。術後 G≥3 AE 增加 (49% vs 27%)。",
   rationale:"van Driel 證實 IDS + HIPEC 的 OS 獲益;CHIPOR 檢驗首次復發、含鉑化療反應後的二次減積加 HIPEC 是否同樣延長存活。",
   regimen:"1:1 randomization, n=415\nHIPEC 組 (n=207): 6 cycles 含鉑化療 (± Bev) → 二次減積 + HIPEC Cisplatin 75 mg/m² (41±1°C, 60 分鐘)\n對照組 (n=208): 6 cycles 含鉑化療 (± Bev) → 二次減積 (無 HIPEC)",
   inc:["首次復發上皮性卵巢癌, 末次含鉑化療後 ≥6 個月","完成 6 cycles 含鉑化療 (± Bev) 後評估可完全減積","WHO PS <2","≥18 歲"],
@@ -13508,8 +13508,8 @@ const PATHWAYS = {
     nodes: [
       { id: 'oc-root', label: '診斷 EOC', type: 'root', x: 600, y: 40, color: 'purple', details: {
         description: '上皮性卵巢癌新診斷',
-        treatments: ['Cytoreduction (PDS or NACT→IDS)', '所有 epithelial OC 強制 germline BRCA'],
-        trials: [],
+        treatments: ['Cytoreduction (PDS or NACT→IDS)', 'PDS vs NACT: TRUST (高品質中心) OS 未達 (HR 0.89), PFS 改善 (HR 0.80)', '所有 epithelial OC 強制 germline BRCA'],
+        trials: ['trust'],
       }},
 
       { id: 'oc-histo', label: '組織型分流', type: 'branch', x: 600, y: 130, color: 'orange', details: {
@@ -13520,8 +13520,8 @@ const PATHWAYS = {
 
       { id: 'oc-hgsc', label: 'HGSC\n~70%', type: 'branch', x: 230, y: 230, color: 'red', details: {
         description: '主要組織型, BRCA + HRD 主要族群',
-        treatments: ['Carbo/Pacli x 6 ± Bev', '一線完成後維持治療'],
-        trials: ['solo-1', 'paola-1', 'prima'],
+        treatments: ['Carbo/Pacli x 6 ± Bev', '一線完成後維持治療', '一線 PD-1 + PARPi (KEYLYNK-001 / FIRST): PFS 小幅改善, OS 無差, 非標準'],
+        trials: ['solo-1', 'paola-1', 'prima', 'keylynk-001', 'first-engot-ov44'],
         molEntryId: 'HGSC',
       }},
       { id: 'oc-lgsc', label: 'LGSC\n~5%', type: 'branch', x: 480, y: 230, color: 'gray', details: {
