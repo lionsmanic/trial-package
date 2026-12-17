@@ -13578,6 +13578,11 @@ const PATHWAYS = {
         treatments: ['Mirvetuximab Soravtansine (FRα+, MIRASOL OS HR 0.67)', 'sac-TMT (TROP2, 本院 TroFuse-021)', 'KEYNOTE-B96 (Pembro+pacli)', 'ROSELLA (Relacorilant+nab-pacli)'],
         trials: ['mirasol', 'trofuse-021', 'keynote-b96', 'rosella', 'destiny-ovarian01'],
       }},
+      { id: 'oc-psoc-surg', label: 'PSOC 復發\n二次減積', type: 'maintenance', x: 100, y: 580, color: 'blue', details: {
+        description: '鉑敏感復發 — 選擇性二次減積手術 (AGO score 陽性、預期可完全切除)',
+        treatments: ['二次減積 → 鉑類化療: DESKTOP III (AGO+) OS HR 0.75; 只有 R0 才獲益', '二次減積 + HIPEC (Cisplatin 75 mg/m²): CHIPOR OS HR 0.73; G≥3 AE 增加', 'GOG-0213 手術 arm 未見 OS 獲益 (未嚴選病人)'],
+        trials: ['desktop-iii', 'chipor', 'gog-0213'],
+      }},
     ],
     edges: [
       { from: 'oc-root', to: 'oc-histo' },
@@ -13593,6 +13598,9 @@ const PATHWAYS = {
       { from: 'oc-brcam', to: 'oc-proc' },
       { from: 'oc-hrdpos', to: 'oc-proc' },
       { from: 'oc-hrdneg', to: 'oc-proc' },
+      { from: 'oc-brcam', to: 'oc-psoc-surg' },
+      { from: 'oc-hrdpos', to: 'oc-psoc-surg' },
+      { from: 'oc-hrdneg', to: 'oc-psoc-surg' },
     ],
   },
 
