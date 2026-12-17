@@ -4121,7 +4121,7 @@ footer{text-align:center;padding:30px 16px;color:var(--ink-muted);font-size:11px
 
 <footer>
   子宮內膜癌一線治療臨床試驗導航 · 2026 擴充版<br>
-  資料來源: Published trial results · ClinicalTrials.gov · NCCN v2.2026<br>
+  資料來源: Published trial results · ClinicalTrials.gov · NCCN 2026 (各癌別版本不同;OC 2026/04 已為 v4.2026,請以 nccn.org 最新版為準)<br>
   僅供醫療專業人員參考 · Not for patient self-diagnosis
 </footer>
 
@@ -7560,6 +7560,62 @@ const TRIALS = [
 {
   cancer:"OC",
   subcat:["HGSC","HRD","HRDneg"],
+  id:"keylynk-001",
+  phase:["P-TX","P-MT"],
+  status:"published",
+  name:"KEYLYNK-001",
+  fullName:"KEYLYNK-001 / ENGOT-ov43 / GOG-3036",
+  pharma:"Merck Sharp & Dohme",
+  drug:"Pembrolizumab + CP → Pembro + Olaparib 維持 (non-BRCAm)",
+  tagline:"non-BRCAm 一線: Pembro + Ola 維持 PFS 改善 (CPS ≥10 HR 0.66; ITT HR 0.71), 但 Pembro 單加無效 (HR 0.95)、OS 無差 (HR 1.04)。獲益來自 PARPi。",
+  rationale:"驗證 PD-1 抑制劑加入一線含鉑化療, 並與 PARPi 合併維持, 能否改善 BRCA 非突變晚期卵巢癌的預後。",
+  regimen:"3-arm randomization (化療 lead-in 1 cycle 後隨機), n=1367\nArm 1: Pembro + CP → Pembro + Olaparib 維持\nArm 2: Pembro + CP → Pembro + placebo 維持\nArm 3 (Control): Placebo + CP → placebo 維持\nBev 由研究者決定 (~45%); Pembro Q3W 至 35 cycles; Olaparib bid 至 2 年",
+  inc:["新診斷 Stage III-IV 上皮性卵巢/輸卵管/原發腹膜癌","BRCA1/2 非突變","未曾接受治療","ECOG 0-1"],
+  exc:[],
+  outcomes:"【PFS, PD-L1 CPS ≥10 (final, FU 49.6m)】Pembro + Ola vs control 23.9 vs 15.2m (HR 0.66)\n【PFS, ITT (final)】22.2 vs 14.6m (HR 0.71)\n【Pembro 單加 vs control (CPS ≥10)】17.3 vs 15.2m (HR 0.95, P=0.33) — 無效\n【ITT OS】47.7 (Pembro + Ola) / 44.2 (Pembro) / 47.1m (control); Pembro + Ola vs control HR 1.04 — 無差\n【G≥3 TRAE】66% / 56% / 51%; 治療相關死亡 4 / 1 例",
+
+  enrolled:"1367 randomized (3 臂)\n約半數 PD-L1 CPS ≥10; 約 45% 使用 Bev",
+  hist:"上皮性卵巢/輸卵管/原發腹膜癌, BRCA 非突變\nHRD 次群組結果: 報導未列",
+  stageDist:"新診斷 Stage III-IV\n主要分析族群: PD-L1 CPS ≥10 與 ITT",
+  tech:"【Pembrolizumab】Q3W 至 35 cycles\n【Olaparib】bid 至 2 年\n【Bev】研究者決定\n\n安全性:\n  • G≥3 TRAE 66% vs 51% (Pembro + Ola vs control)\n  • SAE 24% vs 9%\n  • 常見: neutropenia, anemia\n  • 第 36 週 QoL 三組無明顯差異",
+  subgroup:"【Interim (FU 30.1m)】CPS ≥10 PFS 23.7 vs 15.2m (HR 0.63, P<0.0001); ITT 22.1 vs 14.6m (HR 0.68, P<0.0001)\n【預設亞組】獲益大致一致 (含 Bev 使用與否)\n【HRD 次群組】未報導, 請依全文補",
+  combo:"PD-1 + PARPi 一線 (non-BRCAm)\n與 DUO-O (PD-L1 + PARPi + Bev)、FIRST (Dostar + Nira) 同屬一線 IO + PARPi 試驗 — OS 均未達顯著\n對照組無 PARPi, 無法分離 Pembro 在 PARPi 之上的貢獻",
+  guideline:"作者結論: PFS 獲益來自含 PARPi 的維持策略, 而非化療加 Pembro; OS 結果需保守解讀\n與現有 PARPi 方案 (尤其 HRD+) 的定位仍待研究\nNCCN / FDA 列入狀態請查證",
+  nct:"NCT03740165",
+  publication:"Lancet Oncol 2026 (Vergote et al., final PFS / OS)"
+},
+
+{
+  cancer:"OC",
+  subcat:["HGSC","BRCAm","HRD","HRDneg"],
+  id:"first-engot-ov44",
+  phase:["P-TX","P-MT"],
+  status:"published",
+  name:"FIRST",
+  fullName:"FIRST / ENGOT-OV44",
+  pharma:"GSK (Tesaro)",
+  drug:"Dostarlimab + CP → Dostarlimab + Niraparib 維持",
+  tagline:"一線 Dostar + Nira vs Nira: ITT PFS 20.6 vs 19.2m (HR 0.85, P=0.035) 小幅改善; OS 44.4 vs 45.4m (HR 1.01) 無差。",
+  rationale:"驗證 PD-1 抑制劑加入一線含鉑化療及 Niraparib 維持, 能否在不限 biomarker 的晚期卵巢癌延長 PFS。",
+  regimen:"Double-blind Phase III, 1:2 (Arm 2 vs Arm 3), 1162 例隨機 (efficacy 1138)\nArm 1: 化療 + placebo → placebo 維持 (PARPi 核准後終止收案)\nArm 2 (n=385): 化療 + placebo → Niraparib 維持\nArm 3 (n=753): 化療 + Dostarlimab → Dostarlimab + Niraparib 維持",
+  inc:["新診斷 Stage III-IV 上皮性卵巢癌"],
+  exc:[],
+  outcomes:"【ITT PFS (INV)】20.6 vs 19.2m (HR 0.85, 95% CI 0.73-0.99, P=0.0351)\n【PD-L1+ PFS (TAP ≥5%)】28.1 vs 24.3m (HR 0.84, 0.61-1.17)\n【OS (成熟度 57%)】44.4 vs 45.4m (HR 1.01, 0.86-1.19, P=0.906)\n【G≥3 TEAE】化療期 41.1% vs 37.2%; 維持期 70.2% vs 64.7%",
+
+  enrolled:"1162 randomized (1:2); efficacy 1138 (Arm 2 385 / Arm 3 753)",
+  hist:"上皮性卵巢癌 (不限 BRCA / HRD)",
+  stageDist:"新診斷 Stage III-IV",
+  tech:"安全性 (Dostar + Nira vs Nira):\n  • 毒性與各藥已知 profile 一致\n  • 因 AE 停藥 16% vs 8%\n  • 死亡 2% vs <1%",
+  subgroup:"【PD-L1+ (TAP ≥5%)】PFS HR 0.84 (0.61-1.17) — 未見較大獲益\n【OS】57% 成熟, 無差異",
+  combo:"PD-1 + PARPi 一線; 與 DUO-O、KEYLYNK-001 同屬一線 IO + PARPi 試驗 — OS 均未達顯著",
+  guideline:"作者結論: PFS 統計顯著但臨床意義有限, OS 無差\nNCCN 列入狀態請查證",
+  nct:"NCT03602859",
+  publication:"ASCO 2025 LBA5506; Ann Oncol 2025 (Hardy-Bessard et al., 主要結果)"
+},
+
+{
+  cancer:"OC",
+  subcat:["HGSC","HRD","HRDneg"],
   id:"ovario",
   phase:["P-MT"],
   status:"published",
@@ -7664,7 +7720,7 @@ const TRIALS = [
   hist:"高級別漿液癌為主\nBRCA mutation 比例: 兩組 ~15%",
   stageDist:"Stage III only (排除 Stage IV)\nNACT 後 R0/R1 達成率為入組要求",
   tech:"【HIPEC 細節】\n  • Cisplatin 100mg/m² 加溫腹腔灌注\n  • 灌注溫度 42°C\n  • 灌注時間 90 分鐘\n  • 雙導管 closed circuit 技術\n  • 腎臟保護: sodium thiosulfate IV\n\n關鍵安全性:\n  • 急性腎衰竭: HIPEC 5% vs 0%\n  • G3-4 整體 AE 兩組相當\n  • 60 天 mortality 0% — 安全性可接受\n  • 住院延長 平均 1-2 天",
-  subgroup:"【ITT OS】HR 0.67 (mOS 延長 12m)\n【BRCAm subgroup】兩組獲益相當 (HR ~0.5-0.7)\n【BRCAwt subgroup】HIPEC 獲益更顯著\n【R0 vs R1 subgroup】R1 (residual <10mm) 獲益最大\n\n【後續確認試驗】\n  • CHIPOR (Phase III, 法國) 確認 HIPEC 在 IDS 中的價值\n  • OVHIPEC-2 (Dutch follow-up) 探索 HIPEC 在 PDS 與 recurrence",
+  subgroup:"【ITT OS】HR 0.67 (mOS 延長 12m)\n【BRCAm subgroup】兩組獲益相當 (HR ~0.5-0.7)\n【BRCAwt subgroup】HIPEC 獲益更顯著\n【R0 vs R1 subgroup】R1 (residual <10mm) 獲益最大\n\n【後續確認試驗】\n  • CHIPOR (Phase III, 法國, Lancet Oncol 2024) — 首次晚期復發二次減積 + HIPEC: OS HR 0.73 (復發情境,非 IDS)\n  • OVHIPEC-2 (Dutch follow-up) 探索 HIPEC 在 PDS 與 recurrence",
   combo:"無聯用,單純手術技術試驗\n為 NACT-IDS 流程中的可選擇強化方案\n與 PARPi 維持治療互補",
   guideline:"NCCN v2.2026 Category 2B for Stage III patients undergoing IDS (selected centers)\n限於有 HIPEC 經驗的高品質中心\n台灣: 部分醫學中心已開展,需高度專業團隊",
   nct:"NCT00426257",
@@ -7732,27 +7788,27 @@ const TRIALS = [
   subcat:"NACT",
   id:"trust",
   phase:["P-TX"],
-  status:"ongoing",
+  status:"published",
   name:"TRUST",
   fullName:"TRUST / ENGOT-ov33 / AGO-OVAR OP7",
   pharma:"AGO Study Group",
   drug:"高品質 PDS vs NACT",
-  tagline:"高品質手術重新挑戰: 在認證高品質中心驗證 PDS 是否優於 NACT。學界期待結果。",
+  tagline:"高品質中心 PDS vs NACT: OS 主終點未達 (54.3 vs 48.3m, HR 0.89, P=0.24);PFS 改善 (22.1 vs 19.7m, HR 0.80, P=0.018)。",
   rationale:"先前 NACT vs PDS 試驗的 PDS arm 中 R0 率偏低 (EORTC 19%, CHORUS 17%) — 質疑手術品質而非 PDS 概念。TRUST 限於認證高品質中心 (R0 ≥50% 為入組要求),重新檢驗 PDS 的真實價值。",
-  regimen:"1:1 randomization, 預計 n=688\nArm A (PDS): 直接根治性 PDS → 6 cycles Carbo/Pacli ± Bev\nArm B (NACT): NACT 3 cycles → IDS → 3 cycles 化療 ± Bev",
-  inc:["新診斷 FIGO IIIB-IVB 上皮性卵巢癌","ECOG 0-1","在認證高品質中心治療"],
+  regimen:"1:1 randomization, 796 例隨機 (各 398); ITT 分析 688 (PDS 345 / NACT 343)\nArm A (PDS): 直接根治性 PDS → 6 cycles Carbo/Pacli ± Bev\nArm B (NACT): NACT 3 cycles → IDS → 3 cycles 化療 ± Bev",
+  inc:["新診斷 FIGO IIIB-IVB (IIIB/C, IVA/B) 上皮性卵巢癌","評估可切除且可耐受根治手術","在認證高品質中心治療"],
   exc:["不適合大手術","Stage I-IIIA"],
-  outcomes:"【招募中】Primary: OS\nSecondary: PFS, R0 達成率, QoL\n預計 2027-2028 公布結果",
+  outcomes:"【ITT OS (主終點)】mOS 54.3 vs 48.3m (HR 0.89, 95% CI 0.74-1.08, P=0.24) — 未達顯著\n【ITT PFS】mPFS 22.1 vs 19.7m (HR 0.80, CI 0.66-0.96, P=0.018)\n【完全切除率 (有手術記錄者)】PDS 70% vs NACT-IDS 85%\n【術後 28 天併發症】18% vs 12%; 30 天死亡 0.9% vs 0.6%",
 
-  enrolled:"預計 688 patients (招募中, 已超過半數)\n限於 ENGOT 與 AGO 認證的高品質手術中心 (R0 ≥50%)",
+  enrolled:"796 randomized (1:1, 2016/08-2019/06)\nITT 688: PDS 345 / NACT-IDS 343\n限 ENGOT/AGO 認證高品質手術中心 (PDS 完全切除率 ≥50%、年量 ≥36 例、現場品質稽核)",
   hist:"高級別漿液癌為主",
-  stageDist:"FIGO IIIB-IVB\n排除 IIIA (預後較好,直接 PDS 標準)",
-  tech:"中心認證標準:\n  • 醫學中心年量 ≥36 例 advanced ovarian cancer\n  • R0 達成率 ≥50% (歷史數據)\n  • 多學科 MDT 完整\n\n與 EORTC/CHORUS 差異:\n  • EORTC: R0 19% / CHORUS: R0 17%\n  • TRUST: R0 預期 ≥50%\n  • 反映現代高品質手術的能力",
-  subgroup:"招募中,尚無分析",
-  combo:"無聯用,純手術策略試驗\n可能改變 NACT 標準 — 若 PDS 在高品質中心顯著優於 NACT,將支持手術區域化政策",
-  guideline:"未進入指引 (尚招募中)",
+  stageDist:"FIGO IIIB-IVB\n排除 IIIA (預後較好,直接 PDS 標準)\n分層: 中心、年齡/ECOG (ECOG 0 且 ≤65 歲 vs 其他)",
+  tech:"中心認證標準:\n  • 醫學中心年量 ≥36 例 cytoreductive surgery\n  • FIGO IIIB-IVB PDS 完全切除率 ≥50%\n  • 現場品質稽核 (以 ESGO 認證為基礎延伸)\n\n與 EORTC/CHORUS 差異:\n  • EORTC: R0 19% / CHORUS: R0 17%\n  • TRUST 實際完全切除: PDS 70% / NACT 85% (有手術記錄者)\n  • 反映現代高品質手術的能力\n\n術後 28 天併發症 (PDS vs NACT):\n  • 任何併發症 18% vs 12%\n  • 再開腹 6.3% vs 3.7%\n  • 30 天死亡 0.9% vs 0.6%",
+  subgroup:"【預設探索性亞組】\n  • FIGO III: PFS HR 0.73 (0.58-0.91, P=0.005); OS HR 0.84 (0.66-1.06, P=0.14)\n  • 完全切除者 (全分期): PFS HR 0.69 (0.56-0.86, P=0.0009); OS HR 0.80 (0.63-1.00, P=0.052)\n【QoL】兩組各時間點無顯著差異\n\n解讀: OS 主終點陰性; PFS 獲益與高完全切除率相關,亞組屬探索性,不能寫成 PDS 優於 NACT",
+  combo:"無聯用,純手術策略試驗\n結論: 在認證高品質中心,可完全切除者 PDS 仍為合理選擇 (PFS 改善、QoL 不受影響);但 OS 未達顯著,不支持「PDS 全面優於 NACT」\n支持手術品質認證與集中化",
+  guideline:"主終點 OS 陰性 → 不改變 PDS / NACT 依可切除性分流的原則\n支持高品質中心對可完全切除者優先 PDS\n期刊全文待發表 (2026-12 查詢未見)",
   nct:"NCT02828618",
-  publication:"Trial-in-progress: ENGOT-ov33 design (Gynecol Oncol 2021)"
+  publication:"ASCO 2025 LBA5500 (Mahner et al., 主要結果); Trial design: ENGOT-ov33 (Gynecol Oncol 2021)"
 },
 
 {
@@ -8216,6 +8272,34 @@ const TRIALS = [
 {
   cancer:"OC",
   subcat:"PSOC",
+  id:"chipor",
+  phase:["R-TX"],
+  status:"published",
+  name:"CHIPOR",
+  fullName:"CHIPOR (Phase III, NCT01376752)",
+  pharma:"French National Cancer Institute (INCa) / Ligue contre le cancer",
+  drug:"二次減積手術 ± HIPEC (Cisplatin)",
+  tagline:"首次晚期復發、可完全切除: 二次減積加 HIPEC OS 54.3 vs 45.8m (HR 0.73, P=0.024)。術後 G≥3 AE 增加 (49% vs 27%)。",
+  rationale:"van Driel 證實 IDS + HIPEC 的 OS 獲益;CHIPOR 檢驗首次復發、含鉑化療反應後的二次減積加 HIPEC 是否同樣延長存活。",
+  regimen:"1:1 randomization, n=415\nHIPEC 組 (n=207): 6 cycles 含鉑化療 (± Bev) → 二次減積 + HIPEC Cisplatin 75 mg/m² (41±1°C, 60 分鐘)\n對照組 (n=208): 6 cycles 含鉑化療 (± Bev) → 二次減積 (無 HIPEC)",
+  inc:["首次復發上皮性卵巢癌, 末次含鉑化療後 ≥6 個月","完成 6 cycles 含鉑化療 (± Bev) 後評估可完全減積","WHO PS <2","≥18 歲"],
+  exc:[],
+  outcomes:"【ITT OS (主終點)】mOS 54.3 vs 45.8m (HR 0.73, 95% CI 0.56-0.96, P=0.024)\n【中位追蹤】6.2 年\n【術後 60 天 G≥3 AE】49% vs 27% (腎衰竭 10% vs 1%; 電解質異常 14% vs 1%; 貧血 23% vs 14%)\n【60 天內死亡】3 例, 皆在無 HIPEC 組",
+
+  enrolled:"415 randomized — HIPEC 207 / 無 HIPEC 208\n法國、比利時、西班牙、加拿大 31 中心\n分層: 中心、減積完整度、無鉑間期, 後加入計畫使用 PARPi",
+  hist:"上皮性卵巢癌\n作者建議適用族群: 高級別漿液或子宮內膜樣",
+  stageDist:"首次晚期 (無鉑間期 ≥6 個月) 復發\n先 6 cycles 含鉑化療 → interval 二次減積 (與 DESKTOP III 直接手術不同)",
+  tech:"【HIPEC 細節】\n  • Cisplatin 75 mg/m² (2 L/m² 灌注液)\n  • 41±1°C, 60 分鐘\n  • 於完全減積手術中給予\n\n關鍵安全性:\n  • 術後 60 天 G≥3 AE 49% vs 27%\n  • 腎衰竭 10% vs 1% — 需腎臟保護與監測\n  • 電解質異常 14% vs 1%",
+  subgroup:"【ITT OS】HR 0.73 — 主終點達成\n亞組結果請依全文補 (摘要未列)",
+  combo:"與 van Driel (IDS + HIPEC) 合為 HIPEC 兩個 OS 陽性 Phase III\n與 DESKTOP III / GOG-213 同屬 PSOC 二次減積證據\n收案期間 PARPi 尚未普及, 與現代 PARPi 維持的搭配仍待釐清",
+  guideline:"作者建議: 首次晚期復發、可完全切除的 HGSC / endometrioid, 可於專業中心考慮含鉑 HIPEC\nNCCN 列入狀態請查證",
+  nct:"NCT01376752",
+  publication:"Lancet Oncol 2024;25(12):1551-1562 (Classe et al., 主要結果)"
+},
+
+{
+  cancer:"OC",
+  subcat:"PSOC",
   id:"calypso",
   phase:["R-TX"],
   status:"published",
@@ -8579,34 +8663,6 @@ const TRIALS = [
   guideline:"NCCN v2.2026 Category 1 for recurrent LGSOC\nFDA approved Aug 2024 為 LGSOC 適應症 (基於 GOG-281)\nESMO 2024 推薦",
   nct:"NCT02101788",
   publication:"Lancet 2022 (Gershenson et al., 主要結果)"
-},
-
-{
-  cancer:"OC",
-  subcat:"LGSC",
-  id:"ramp-201",
-  phase:["R-TX"],
-  status:"ongoing",
-  name:"RAMP-201",
-  fullName:"RAMP-201 (Phase II)",
-  pharma:"Verastem Oncology",
-  drug:"Avutometinib + Defactinib",
-  tagline:"LGSOC 雙重阻斷: KRAS+ ORR 55%, 全體 ORR 45%。為加速核准基礎。",
-  rationale:"結合 RAF/MEK 雙重抑制劑 (Avutometinib) 與 FAK 抑制劑 (Defactinib) — 阻斷 KRAS 下游 MAPK 通路與細胞外基質介導的補償性耐藥機制。",
-  regimen:"單臂 Phase II 多 cohort\n核心方案: Avutometinib 3.2mg PO 每週兩次 + Defactinib 200mg PO 每日兩次\n  • 3 週給藥 1 週休息週期 (3w on / 1w off)",
-  inc:["復發性 LGSOC (不限 KRAS 狀態)","先前接受含鉑化療","ECOG 0-1"],
-  exc:["活動性腦轉移","曾受過同類 FAK 抑制劑治療","活動性 retinopathy"],
-  outcomes:"【KRAS mut ORR】55%\n【全體 ORR】45%\n【DOR】持續 update\n【主要 AE】Skin rash, peripheral edema, blurred vision, nausea",
-
-  enrolled:"~100 patients (招募中, 多 cohort)",
-  hist:"LGSOC only",
-  stageDist:"復發性",
-  tech:"Avutometinib (RAF/MEK dual inhibitor):\n  • RAF/MEK 雙阻斷 — 較單一 MEK 更廣泛\n  • Skin / 視網膜毒性類似其他 MEK\n\nDefactinib (FAK inhibitor):\n  • 阻斷 ECM 介導的耐藥\n  • 與 Avutometinib 協同\n\n3w on / 1w off cycle 設計降低累積毒性",
-  subgroup:"【KRAS mut subgroup】ORR 55% — 顯著高於 wild-type\n【KRAS wt subgroup】ORR ~30%\n\n顯示 KRAS 為強烈預測 biomarker",
-  combo:"獨特雙重阻斷, 後續探索:\n  • Phase III RAMP-301 (vs Trametinib monotherapy or chemo)\n  • LGSOC 一線探索 (擴展)",
-  guideline:"FDA accelerated approval May 2025 for KRAS-mutated recurrent LGSOC\nNCCN 預期 2026 update 納入",
-  nct:"NCT04625270",
-  publication:"AACR 2023 (Banerjee et al., Phase II 主要結果); ESMO 2024 update"
 },
 
 {
@@ -10284,7 +10340,7 @@ const TRIALS = [
 {
   cancer:"EC",
   subcat:["HER2","EC","CC","OC"],
-  id:"destiny-pantumor02",
+  id:"destiny-pantumor02-gyn",
   phase:["R-TX"],
   status:"published",
   name:"DESTINY-PanTumor02 (T-DXd)",
@@ -12856,9 +12912,12 @@ const TRIAL_MECHANISMS = {
   "DUO-O": "IO + PARPi + Bev 三藥",
   "ATHENA-MONO": "PARPi 維持",
   "OVARIO": "PARPi + Bev 探索",
+  "KEYLYNK-001": "IO + PARPi (一線)",
+  "FIRST": "IO + PARPi (一線)",
 
   // === OC — Recurrent ===
   "DESKTOP III": "二次減積手術",
+  "CHIPOR": "二次減積 + HIPEC",
   "OCEANS": "Bev + 化療 (PSOC)",
   "GOG-0213": "Bev + 化療 OS+",
   "Study 19": "PARPi 維持 (PSROC 開山)",
@@ -12982,6 +13041,8 @@ const TRIAL_TREND = {
   "DUO-O": {pfs:"↗ HRD+ 大幅拉開 (三藥 HR 0.49)", os:"— 資料未成熟", note:"三藥維持 HRD+ 拉開, 但毒性/OS 待觀察", subgroups:[{sg:"HRD+ non-BRCAm", line:"↗↗ 數據驚人", num:"45.1 vs 23.3m (HR 0.46)"}, {sg:"ITT non-BRCAm", line:"↗ 拉開", num:"25.1 vs 19.3m (HR 0.62)"}, {sg:"HRD-", line:"↗ 獲益較小", num:"HR ~0.75"}, {sg:"Final OS", line:"≈ 差不多", num:"HR 0.62 NS"}]},
   "ATHENA-MONO": {pfs:"↗ HRD+ 拉開 (HR 0.47); ITT 中等 (HR 0.52)", os:"— 資料未成熟", note:"rucaparib 全人群維持, HRD+ 拉最開", subgroups:[{sg:"HRD+", line:"↗↗ 大幅拉開", num:"28.7 vs 11.3m (HR 0.47)"}, {sg:"BRCAm subset", line:"↗↗ 最強", num:"NR vs 14.7m (HR 0.40)"}, {sg:"HRD-", line:"↗ 仍拉開 (幅度小)", num:"12.1 vs 9.1m (HR 0.65)"}]},
   "OVARIO": {pfs:"— 單臂 (niraparib+bev)", os:"— 單臂", note:"單臂探索, 無對照曲線", subgroups:[{sg:"HRd", line:"↗ 18m PFS 較高", num:"76% (mPFS 28.3m)"}, {sg:"HRp (HRD-)", line:"≈ 較低", num:"47% (mPFS 14.2m)"}]},
+  "KEYLYNK-001": {pfs:"↗ Pembro+Ola 拉開 (CPS≥10 HR 0.66); Pembro 單加 ≈", os:"≈ 差不多 (HR 1.04)", note:"拉開的是 PARPi 維持, 不是 IO", subgroups:[{sg:"CPS ≥10 Pembro+Ola", line:"↗ 拉開", num:"23.9 vs 15.2m (HR 0.66)"}, {sg:"CPS ≥10 Pembro 單加", line:"≈ 差不多", num:"17.3 vs 15.2m (HR 0.95)"}, {sg:"ITT OS", line:"≈ 差不多", num:"47.7 vs 47.1m (HR 1.04)"}]},
+  "FIRST": {pfs:"↗ 小幅拉開 (HR 0.85)", os:"≈ 差不多 (HR 1.01)", note:"加 Dostarlimab 臨床意義有限", subgroups:[{sg:"ITT PFS", line:"↗ 小幅拉開", num:"20.6 vs 19.2m (HR 0.85)"}, {sg:"PD-L1+", line:"≈ 未見較大獲益", num:"HR 0.84 (0.61-1.17)"}, {sg:"OS", line:"≈ 差不多", num:"44.4 vs 45.4m (HR 1.01)"}]},
 
   // === OC 復發維持 ===
   "NOVA": {pfs:"↗↗ gBRCA 巨幅拉開 (21 vs 5.5m); non-gBRCA HRD+ 大幅拉開; HRD- 仍拉開", os:"≈ 最終 OS 差不多 (cross-over 稀釋)", note:"biomarker 光譜: BRCA>HRD+>HRD-, 但 OS 因交叉被抹平", subgroups:[{sg:"gBRCA", line:"↗↗ PFS 巨幅拉開", num:"21.0 vs 5.5m (HR 0.27)"}, {sg:"non-gBRCA HRD+", line:"↗ PFS 大幅拉開", num:"12.9 vs 3.8m (HR 0.38)"}, {sg:"non-gBRCA HRD-", line:"↗ 仍拉開 (幅度小)", num:"HR ~0.58"}]},
@@ -12998,6 +13059,7 @@ const TRIAL_TREND = {
 
   // === OC 復發手術/PROC ===
   "DESKTOP III": {pfs:"↗ 拉開 (18.4 vs 14.0m)", os:"↗ 拉開 (完全切除者 60.7m); 不完全切除反更差", note:"只有達 R0 才拉開; 切不乾淨反低於不開刀", subgroups:[{sg:"完全切除 R0", line:"↗ OS 明顯拉開", num:"60.7m vs 46.2m (延長 14m+)"}, {sg:"不完全切除 R1/R2", line:"↘ 反而更差", num:"28.8m (比不開刀還低)"}]},
+  "CHIPOR": {pfs:"— 摘要未報", os:"↗ 拉開 (54.3 vs 45.8m, HR 0.73)", note:"OS 拉開, 但術後 G≥3 AE 49% vs 27%", subgroups:[{sg:"ITT OS", line:"↗ 拉開", num:"HR 0.73 (0.56-0.96)"}]},
   "GOG-0213": {pfs:"↗ 小幅拉開", os:"↗ 加 Bev OS 拉開 (首個 PSOC OS+)", note:"OS 拉開幅度雖不大但顯著", subgroups:[{sg:"Bev question OS", line:"↗ 拉開", num:"42.6 vs 37.3m (HR 0.83)"}, {sg:"手術 question", line:"↘ 手術未獲益", num:"HR 1.29 (未嚴選)"}]},
   "MIRASOL": {pfs:"↗ 拉開 (5.59 vs 3.98m, HR 0.63)", os:"↗ OS 拉開 (16.85 vs 13.34m) — 首個 PROC OS+", note:"高 FRα 選擇族群, PFS/OS 都拉開", subgroups:[{sg:"高 FRα (全體)", line:"↗ PFS/OS 都拉開", num:"PFS HR 0.63; OS HR 0.67"}, {sg:"先前用過 Bev", line:"↗ 拉開", num:"PFS HR 0.59"}, {sg:"BRCAm", line:"↗ 一致獲益", num:"與整體相當"}]},
   "AURELIA": {pfs:"↗↗ 加 Bev 大幅拉開 (PFS 翻倍)", os:"≈ OS 差不多 (cross-over)", note:"PFS 明顯拉開但 OS 被交叉抹平", subgroups:[{sg:"ITT PFS", line:"↗↗ 大幅拉開", num:"6.7 vs 3.4m (HR 0.48)"}, {sg:"Pacli+Bev", line:"↗↗ 最佳組合", num:"PFS HR 0.46"}, {sg:"ITT OS", line:"≈ 差不多 (交叉)", num:"HR 0.85 NS"}]},
@@ -13282,11 +13344,11 @@ const PATHWAY_OVERVIEW = {
       {stage: "1L Chemo 標準", column: "primary", trials: ["GOG-0218", "ICON7", "BOOST / ENGOT-ov15", "GOG-172", "GOG-114", "SWOG-8501 / GOG-104", "JGOG 3016", "GOG-262", "ICON8", "MITO-7", "LION", "OV21 / PETROC", "GOG-252"]},
       {stage: "1L Maint (BRCAm)", column: "primary", trials: ["SOLO-1"]},
       {stage: "1L Maint (HRD+)", column: "primary", trials: ["PAOLA-1", "DUO-O"]},
-      {stage: "1L Maint (ITT/全人群)", column: "primary", trials: ["PRIMA", "ATHENA-MONO", "DUO-O", "OVARIO", "PRIME (China Niraparib)"]},
-      {stage: "PSOC 復發 (鉑敏感)", column: "recurrent", trials: ["DESKTOP III", "OCEANS", "GOG-0213", "Study 19", "CALYPSO", "MITO16B"]},
+      {stage: "1L Maint (ITT/全人群)", column: "primary", trials: ["PRIMA", "ATHENA-MONO", "DUO-O", "OVARIO", "PRIME (China Niraparib)", "KEYLYNK-001", "FIRST"]},
+      {stage: "PSOC 復發 (鉑敏感)", column: "recurrent", trials: ["DESKTOP III", "CHIPOR", "OCEANS", "GOG-0213", "Study 19", "CALYPSO", "MITO16B"]},
       {stage: "PROC 復發 (鉑抗)", column: "recurrent", trials: ["MIRASOL", "AURELIA", "FRAmework-01", "REJOICE-Ovarian01", "ROSELLA", "FORWARD II (MIRV+Bev)"]},
       {stage: "復發維持 (PARPi)", column: "recurrent", trials: ["NOVA", "ARIEL3", "SOLO2", "L-MOCA", "NORA", "OPINION", "NINJA"]},
-      {stage: "低惡性度 LGSOC", column: "recurrent", trials: ["GOG-281 / LOGS", "RAMP-201", "RAMP-201 (Avuto+Defac)", "GOG-3026", "MILO / ENGOT-ov11", "NRG-GY019"]},
+      {stage: "低惡性度 LGSOC", column: "recurrent", trials: ["GOG-281 / LOGS", "RAMP-201 (Avuto+Defac)", "GOG-3026", "MILO / ENGOT-ov11", "NRG-GY019"]},
       {stage: "透明細胞 OCCC", column: "recurrent", trials: ["JGOG3017 / GCIG", "MoST-CIRCUIT", "ATARI", "DOVE", "GOG-254", "BrUOG 354", "Temsirolimus + TC"]},
       {stage: "黏液性 mEOC", column: "recurrent", trials: ["mEOC / GOG-0241", "mFOLFIRINOX + Bev", "FOLFIRI ± Bev (Mucinous)"]},
       {stage: "ADC 維持探索", column: "recurrent", trials: ["DESTINY-Ovarian01", "TroFuse-021", "TroFuse-022", "TROPION-PanTumor01 (Dato-DXd)"]},
@@ -16063,7 +16125,7 @@ const PATHWAY_GRID = {
           adv:[
             {s:'std', t:'可達 R0 → PDS;Stage IV / 高腫瘤負荷 → NACT 3 cycles + IDS', k:'PDS R0 / NACT-IDS', ids:['eortc-55971','chorus','jcog0602','scorpion','eortc-chorus-pooled']},
             {s:'std', t:'IDS 合併 HIPEC (Cisplatin 100 mg/m²)', k:'IDS + HIPEC', ids:['van-driel-hipec']},
-            {s:'trial', t:'高品質中心 PDS vs NACT 再驗證', k:'TRUST', ids:['trust']},
+            {s:'neg', t:'高品質中心 PDS vs NACT:OS 主終點未達 (HR 0.89);PFS 改善 (HR 0.80)', k:'TRUST', ids:['trust']},
             {s:'neg', t:'臨床陰性淋巴結 → 系統性淋巴清掃無效益', k:'淋巴清掃', ids:['lion']},
             {s:'trial', t:'KELIM <1 (化療反應差) 適應性策略:劑量密集 ± Bev / Ubamatamab 增敏', k:'KELIM 導向', g:'KELIM <1', ids:['salvovar','regenovar','icon8']},
             {s:'gap', t:'NACT 反應不佳 / IDS 無法達 R0', k:'NACT 反應差', idea:'GCIG 提案 LOTUS:低腫瘤負荷 IDS vs PDS;KELIM 導向換線'},
@@ -16125,6 +16187,7 @@ const PATHWAY_GRID = {
             {s:'std', t:'含鉑雙藥 (CP / C-PLD / C-Gem) ± Bevacizumab', k:'含鉑 ± Bev', ids:['calypso','oceans','gog-0213','mito16b']},
             {s:'neg', t:'PARPi 單藥「治療」(非維持):OS 無益或較差 → 2022 撤回適應症', k:'PARPi 單藥治療', ids:['solo3','ariel4','quadra']},
             {s:'std', t:'二次減積手術 (AGO score 陽性)', k:'二次減積', ids:['desktop-iii']},
+            {s:'cond', t:'二次減積 + HIPEC (Cisplatin 75 mg/m²):首次晚期復發、可完全切除,OS HR 0.73', k:'二減 + HIPEC', ids:['chipor']},
             {s:'neg', t:'Carbo + MIRV:ORR 倍增但 PFS 無差異', k:'Carbo + MIRV', ids:['mirova']},
           ],
           psocp:[
@@ -16153,11 +16216,13 @@ const PATHWAY_GRID = {
             {s:'std', t:'Niraparib', k:'Niraparib', ids:['prima','prime-study']},
             {s:'cond', t:'Rucaparib', k:'Rucaparib', ids:['athena-mono']},
             {s:'cond', t:'Olaparib + Bev + Durvalumab (OS 未達顯著)', k:'Ola + Bev + Durva', ids:['duo-o']},
+            {s:'neg', t:'一線 PD-1 + PARPi (Pembro + Ola / Dostar + Nira):PFS 小幅改善但 OS 無差;KEYLYNK-001 獲益來自 Olaparib', k:'PD-1 + PARPi 一線', ids:['keylynk-001','first-engot-ov44']},
             {s:'early', t:'Niraparib + Bevacizumab (單臂 Phase II;無 FDA 適應症,NCCN 一線維持未列此組合,僅 Olaparib + Bev 有適應症)', k:'Nira + Bev (無適應症)', ids:['ovario']},
           ],
           psoc:[
             {s:'std', t:'含鉑雙藥 ± Bevacizumab', k:'含鉑 ± Bev', ids:['calypso','oceans','gog-0213','mito16b']},
             {s:'std', t:'二次減積手術 (AGO score 陽性)', k:'二次減積', ids:['desktop-iii']},
+            {s:'cond', t:'二次減積 + HIPEC (Cisplatin 75 mg/m²):首次晚期復發、可完全切除,OS HR 0.73', k:'二減 + HIPEC', ids:['chipor']},
             {s:'neg', t:'Carbo + MIRV:ORR 倍增但 PFS 無差異', k:'Carbo + MIRV', ids:['mirova']},
           ],
           psocp:[
@@ -16189,6 +16254,7 @@ const PATHWAY_GRID = {
             {s:'neg', t:'Niraparib (HRD−):PRIMA 最終 OS 無益 → 2025/06 FDA 將一線維持限縮於 HRD+ (含 BRCAm),不建議新開始用於非 HRD 陽性', k:'Niraparib (HRD−,2025 撤回)', ids:['prima','prime-study']},
             {s:'cond', t:'Rucaparib (ATHENA-MONO HRD− HR 0.65;EMA 核准,美國未核准)', k:'Rucaparib (HRD−)', ids:['athena-mono']},
             {s:'cond', t:'Olaparib + Bev + Durvalumab', k:'Ola + Bev + Durva', ids:['duo-o']},
+            {s:'neg', t:'一線 PD-1 + PARPi (Pembro + Ola / Dostar + Nira):PFS 小幅改善但 OS 無差;KEYLYNK-001 獲益來自 Olaparib', k:'PD-1 + PARPi 一線', ids:['keylynk-001','first-engot-ov44']},
             {s:'trial', t:'ADC 一線維持 (台灣中心收案中)', k:'ADC 維持', g:'HER2 (DESTINY)', ids:['trofuse-021','destiny-ovarian01']},
             {s:'trial', t:'c-Met ADC Temab-A + Bev 一線維持 (含 OCCC)', k:'c-Met ADC 維持', g:'c-Met', ids:['andrometa-oc-488']},
             {s:'trial', t:'R-DXd ± Bev 一線維持 vs 標準照護 (非 HRD 陽性)', k:'R-DXd ± Bev 維持', g:'HRD− (central)', ids:['rejoice-ovarian04']},
@@ -16198,6 +16264,7 @@ const PATHWAY_GRID = {
           psoc:[
             {s:'std', t:'含鉑雙藥 ± Bevacizumab', k:'含鉑 ± Bev', ids:['calypso','oceans','gog-0213','mito16b']},
             {s:'cond', t:'二次減積手術 (AGO score 陽性)', k:'二次減積', ids:['desktop-iii']},
+            {s:'cond', t:'二次減積 + HIPEC (Cisplatin 75 mg/m²):首次晚期復發、可完全切除,OS HR 0.73', k:'二減 + HIPEC', ids:['chipor']},
             {s:'neg', t:'Carbo + MIRV:ORR 倍增但 PFS 無差異', k:'Carbo + MIRV', ids:['mirova']},
             {s:'trial', t:'Rina-S ± Bev vs 含鉑 ± Bev 二線治療', k:'Rina-S 2L (FRα ADC)', g:'FRα 不需篩選', ids:['rainfol-07']},
             {s:'trial', t:'Sofe-M (FRα ADC) vs 含鉑 (FRAmework-01 Part C:未用 PARPi)', k:'Sofe-M Part C', ids:['framework-01']},
@@ -21026,7 +21093,7 @@ const TIMELINE_DATA = {
         name: '罕見癌別 (LGSOC / OCCC / mEOC)',
         eras: [
           { year:'2018-22', label:'LGSOC MEK 開山', trials:['gog-281'], note:'Trametinib HR 0.48 ORR 26%' },
-          { year:'2024', label:'LGSOC MEK+FAK', trials:['ramp-201'], note:'Avu+Defac KRAS+ ORR 55%' },
+          { year:'2024', label:'LGSOC MEK+FAK', trials:['ramp-201'], note:'Avu+Defac KRAS-mut ORR 44% (JCO 2025)' },
           { year:'2024', label:'LGSOC 失利對照', trials:['milo','gog-3026','nrg-gy019'], note:'MILO 翻車; GOG-3026 Ribo+Letrozole; NRG-GY019 Letrozole 1L' },
           { year:'2024+', label:'OCCC 探索', trials:['atari','dove','most-circuit','bruog-354','jgog3017','gog-254'], note:'ARID1A/雙免疫多管齊下' },
           { year:'2024+', label:'mEOC 救援', trials:['mfolfirinox-bev','meoc-gog0241'], note:'GI 三藥救援; mucinous 收案困難' },
@@ -21063,7 +21130,7 @@ const TIMELINE_DATA = {
           { year:'2021', label:'AGO+ R0 受益', trials:['desktop-iii'], note:'DESKTOP III AGO+ 才做 — R0 mOS 53.7 vs 46m' },
           { year:'2018', label:'HIPEC 整合', trials:['van-driel-hipec'], note:'IDS+HIPEC OS HR 0.67 mOS+12m' },
           { year:'2019', label:'淋巴清掃終結', trials:['lion'], note:'LION 系統清掃 OS 1.06 NS — 只清 bulky LN' },
-          { year:'進行中', label:'TRUST PDS 高品質', trials:['trust'], note:'高品質 PDS vs NACT 結果待出' },
+          { year:'2025', label:'TRUST PDS 高品質', trials:['trust'], note:'OS 主終點未達 (HR 0.89); PFS HR 0.80' },
           { year:'進行中', label:'SCORPION/JCOG NACT 條件', trials:['scorpion','jcog0602','eortc-chorus-pooled'], note:'高負荷 (Stage IV / Fagotti≥8) 受益最大' },
         ],
       },
@@ -22304,16 +22371,17 @@ const TRIAL_MNEMONICS = {
   },
 
   'trust': {
-    main: '💎 「TRUST 高品質 PDS vs NACT, 學界期待, 結果待出」',
+    main: '💎 「TRUST 高品質 PDS vs NACT, OS 沒贏、PFS 贏」',
     breakdown: [
       { key: 'TRUST', meaning: 'TRUST 試驗 (試驗名)' },
       { key: '高品質 PDS', meaning: '【特色】認證高品質中心 PDS vs NACT' },
       { key: 'vs NACT', meaning: '挑戰 NACT 在高品質中心是否仍非劣效' },
-      { key: 'ongoing', meaning: '【期待】學界期待結果 (可能改變實務)' },
+      { key: 'OS 沒贏', meaning: '主終點 OS HR 0.89 (P=0.24) 未達顯著' },
+      { key: 'PFS 贏', meaning: 'PFS 22.1 vs 19.7m (HR 0.80, P=0.018)' },
     ],
-    keypoint: '高品質手術中心 PDS 重新挑戰 NACT (顛覆性試驗設計)',
-    numbers: 'ongoing · 期待 2025+ 結果',
-    pitfalls: '結果尚未出, 但可能逆轉 NACT 在高品質中心的地位',
+    keypoint: '高品質中心 PDS vs NACT: 主終點 OS 陰性, PFS 改善',
+    numbers: 'OS 54.3 vs 48.3m (HR 0.89, NS) · PFS 22.1 vs 19.7m (HR 0.80)',
+    pitfalls: '【關鍵】主終點陰性, 不能說 PDS 優於 NACT; PFS 獲益與完全切除率相關',
   },
 
   'eortc-chorus-pooled': {
